@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f2e9">
+  <title>宿舍九宮格｜終極井字棋</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="宿舍九宮格首頁"><span class="brand-mark">9</span> 宿舍九宮格</a>
+      <span class="top-note">Ultimate Tic-Tac-Toe</span>
+    </header>
+
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> 同一台練習 · 雙人輪流</p>
+        <h1 id="hero-title">今晚，誰先<br><em>佔領九宮格？</em></h1>
+        <p class="intro">九間寢室、九場小對決。你落子的房間位置，決定對手的下一站。</p>
+        <label class="nickname-label" for="nickname-input">你的暱稱</label><input id="nickname-input" class="nickname-input" maxlength="20" autocomplete="nickname" placeholder="輸入暱稱">
+        <div class="mode-actions">
+          <button id="host-button" class="primary-button" type="button">開房 <span aria-hidden="true">↗</span></button>
+          <form id="join-form" class="join-form"><label class="sr-only" for="room-code-input">四碼房間代碼</label><input id="room-code-input" maxlength="4" autocomplete="off" placeholder="輸入 4 碼" aria-label="輸入 4 碼房間代碼"><button class="secondary-button" type="submit">加入</button></form>
+          <button id="start-button" class="practice-button" type="button">同一台練習</button>
+        </div>
+        <p id="home-status" class="home-status" aria-live="polite"></p>
+        <div class="legend"><span><i class="legend-pillow">×</i> X 枕頭</span><span><i class="legend-donut">○</i> O 甜甜圈</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-stamp">ROOM<br>NO. 09</div>
+        <div class="hero-board">
+          <span class="art-cell pillow-cell">×</span><span class="art-cell">·</span><span class="art-cell donut-cell">○</span>
+          <span class="art-cell">·</span><span class="art-cell pillow-cell">×</span><span class="art-cell">·</span>
+          <span class="art-cell donut-cell">○</span><span class="art-cell">·</span><span class="art-cell">·</span>
+        </div>
+        <span class="art-caption">ROOMMATES<br>ON A MISSION</span>
+        <span class="art-spark">✳</span>
+      </div>
+    </section>
+
+    <section id="lobby-panel" class="lobby-panel" hidden>
+      <p class="eyebrow"><span class="eyebrow-dot"></span> PEER TO PEER</p>
+      <h2 id="lobby-title">正在連線…</h2>
+      <p id="lobby-status">正在準備連線。</p>
+      <div id="room-invite" class="room-invite" hidden><span>房間代碼</span><strong id="room-code-display"></strong><button id="copy-invite" type="button">複製邀請連結</button></div>
+      <button id="lobby-home-button" class="text-button" type="button">取消並回首頁</button>
+    </section>
+
+    <section id="game" class="game-section" aria-labelledby="game-heading" hidden>
+      <div class="game-heading-row">
+        <div><p id="game-kicker" class="eyebrow"><span class="eyebrow-dot"></span> THE COMMON ROOM</p><h2 id="game-heading">宿舍對決</h2></div>
+        <button id="restart-button" class="restart-button" type="button"><span aria-hidden="true">↻</span> 再來一局</button>
+      </div>
+      <div class="game-layout">
+        <div class="board-wrap">
+          <div id="board" class="big-board" role="group" aria-label="終極井字棋大棋盤"></div>
+        </div>
+        <aside class="game-aside">
+          <div class="turn-card">
+            <div class="turn-top"><span class="live-dot"></span><span>目前回合</span><span id="move-count" class="move-count">第 1 手</span></div>
+            <div id="turn-player" class="turn-player"><span class="turn-symbol pillow-symbol">×</span><span>枕頭先下</span></div>
+            <p id="turn-hint" class="turn-hint">選一間寢室，開始第一場小對決。</p>
+            <p id="player-names" class="player-names" hidden></p>
+          </div>
+          <div class="rule-card"><span class="rule-icon">↗</span><div><strong>下一站</strong><p id="next-room">第一手可以選任何寢室</p></div></div>
+          <div class="score-card"><div class="score-title">寢室戰況 <span>ROOM SCORE</span></div><div class="score-row"><span><i class="score-pillow">×</i> 枕頭</span><strong id="x-score">0</strong></div><div class="score-row"><span><i class="score-donut">○</i> 甜甜圈</span><strong id="o-score">0</strong></div><div class="score-row draw-score"><span>平手寢室</span><strong id="draw-score">0</strong></div></div>
+          <p class="side-tip">在一間寢室落子，對手就要去相同位置編號的房間。<b>被送到結束的房間？</b>那就自由選一間！</p>
+        </aside>
+      </div>
+      <div id="game-message" class="game-message" aria-live="polite"></div>
+    </section>
+
+    <section id="offline-panel" class="offline-panel" hidden><span class="offline-icon">···</span><h2>對手已離線</h2><p>這場宿舍對決暫時中斷了。</p><button id="home-button" class="primary-button" type="button">回首頁 <span aria-hidden="true">↗</span></button></section>
+
+    <footer class="footer"><span>資通四勤 121271008 <strong>林文皓</strong></span><a href="#" aria-label="原始碼（網址之後再填）">原始碼 <span aria-hidden="true">↗</span></a></footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+  <script type="module" src="ui.js"></script>
+</body>
+</html>
