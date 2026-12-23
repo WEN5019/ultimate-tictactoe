@@ -2,6 +2,8 @@
 
 **作者：資通四勤 121271008 林文皓**
 
+GitHub Pages：<https://wen5019.github.io/ultimate-tictactoe/>
+
 ## 遊戲規則
 
 大棋盤由 3×3 間寢室構成，每間寢室內都有一個 3×3 小井字棋。X 是枕頭，O 是甜甜圈。
