@@ -316,12 +316,37 @@ document.querySelector('#copy-invite').addEventListener('click', async () => {
   const invite = new URL(location.href);
   invite.search = '';
   invite.searchParams.set('room', roomCode);
+  const inviteField = document.querySelector('#invite-url');
+  inviteField.value = invite.href;
+  inviteField.hidden = true;
+  let copied = false;
   try {
-    await navigator.clipboard.writeText(invite.href);
-    showLobby('邀請連結已複製', `把連結傳給對手，或使用代碼 ${roomCode} 加入。`);
-  } catch {
-    showLobby('邀請連結', invite.href);
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(invite.href);
+      copied = true;
+    }
+  } catch {}
+  if (!copied) {
+    const temporary = document.createElement('textarea');
+    temporary.value = invite.href;
+    temporary.setAttribute('readonly', '');
+    temporary.style.position = 'fixed';
+    temporary.style.opacity = '0';
+    temporary.style.pointerEvents = 'none';
+    document.body.append(temporary);
+    temporary.focus();
+    temporary.select();
+    try { copied = document.execCommand('copy'); } catch {}
+    temporary.remove();
   }
+  if (copied) {
+    showLobby('邀請連結已複製', `把連結傳給對手，或使用代碼 ${roomCode} 加入。`);
+    return;
+  }
+  inviteField.hidden = false;
+  inviteField.focus();
+  inviteField.select();
+  showLobby('請手動複製邀請連結', '連結已選取，請按 Ctrl+C 複製。');
 });
 
 function returnHome() {
